@@ -1,0 +1,25 @@
+# Per-organization monday.com board/column mapping
+# Resolved at setup time via discovery API — never hardcode customer board schemas.
+
+organizations:
+  default:
+    board_id: "1234567890"
+    group_id: "topics"
+    columns:
+      contact_id: { id: "text_pp_contact_id", type: text }
+      composite_score: { id: "numeric_pp_score", type: numbers }
+      number_confidence_score: { id: "numeric_pp_ncs", type: numbers }
+      wallet_signal_score: { id: "numeric_pp_wss", type: numbers }
+      linked_chains: { id: "dropdown_pp_chains", type: dropdown }
+      call_disposition: { id: "status_pp_disp", type: status }
+      last_call_at: { id: "date_pp_last_call", type: date }
+    dial_queue:
+      ready_status_label: "Ready to Call"
+      trigger_column_id: "status_pp_disp"
+
+discovery:
+  auto_resolve: true
+  column_name_hints:
+    composite_score: ["Composite Score", "pp_composite_score", "Score"]
+    linked_chains: ["Linked Chains", "Chains", "pp_linked_chains"]
+    call_disposition: ["Disposition", "Call Status", "Status"]

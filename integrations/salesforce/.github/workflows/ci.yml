@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-typecheck-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: integrations/salesforce/package-lock.json
+      - working-directory: integrations/salesforce
+        run: npm ci
+      - working-directory: integrations/salesforce
+        run: npm run typecheck
+      - working-directory: integrations/salesforce
+        run: npm test
+      - working-directory: integrations/salesforce
+        run: npm run test:integration

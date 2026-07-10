@@ -1,0 +1,45 @@
+# Salesforce field mapping for PayPhone.cc integration
+# Custom fields are created by the CLI setup wizard if missing.
+
+external_id_field: PayPhone_Contact_Id__c
+
+contact:
+  payphone_to_salesforce:
+    contact_id: PayPhone_Contact_Id__c
+    email: Email
+    phone: Phone
+    first_name: FirstName
+    last_name: LastName
+    number_confidence_score: Number_Confidence_Score__c
+    wallet_signal_score: Wallet_Signal_Score__c
+    composite_score: Composite_Score__c
+    linked_chains: Linked_Chains__c
+  salesforce_to_payphone:
+    Email: email
+    Phone: phone
+    FirstName: first_name
+    LastName: last_name
+    Number_Confidence_Score__c: number_confidence_score
+    Wallet_Signal_Score__c: wallet_signal_score
+    Composite_Score__c: composite_score
+    Linked_Chains__c: linked_chains
+
+dedupe_keys:
+  - email
+  - phone
+
+activity:
+  call_disposition:
+    subject_template: "PayPhone Call - {disposition}"
+    status_field: Status
+    description_field: Description
+    call_type: Call
+
+conflict_resolution:
+  default_strategy: field_level_merge
+  last_write_wins_fields:
+    - composite_score
+    - number_confidence_score
+    - wallet_signal_score
+  merge_fields:
+    - linked_chains

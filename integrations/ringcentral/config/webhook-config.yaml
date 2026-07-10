@@ -1,0 +1,27 @@
+webhook_subscriptions:
+  - event: /restapi/v1.0/account/~/extension/~/telephony/sessions
+    events:
+      - telephony.sessions.started
+      - telephony.sessions.ended
+  - event: /restapi/v1.0/account/~/extension/~/message-store
+    events:
+      - message-store.instant
+
+calling:
+  webrtc_sdk: embeddable
+  recording_retention_days: 90
+
+porting:
+  reconcile_interval_ms: 3600000
+  status_poll_interval_ms: 300000
+  notify_admin_on:
+    - submitted
+    - pending
+    - foc_assigned
+    - completed
+    - rejected
+    - cancelled
+
+compliance:
+  required: true
+  bypass_allowed: false

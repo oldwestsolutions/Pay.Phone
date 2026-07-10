@@ -1,0 +1,43 @@
+# HubSpot property mapping for PayPhone.cc integration
+
+contact:
+  payphone_to_hubspot:
+    contact_id: pp_contact_id
+    email: email
+    phone: phone
+    first_name: firstname
+    last_name: lastname
+    number_confidence_score: pp_number_confidence_score
+    wallet_signal_score: pp_wallet_signal_score
+    composite_score: pp_composite_score
+    linked_chains: pp_linked_chains
+  hubspot_to_payphone:
+    email: email
+    phone: phone
+    firstname: first_name
+    lastname: last_name
+    pp_number_confidence_score: number_confidence_score
+    pp_wallet_signal_score: wallet_signal_score
+    pp_composite_score: composite_score
+    pp_linked_chains: linked_chains
+
+dedupe_keys:
+  - email
+  - phone
+
+engagement:
+  call:
+    type: CALL
+    disposition_property: hs_call_disposition
+    recording_url_property: hs_call_recording_url
+
+webhook_subscriptions:
+  - contact.propertyChange
+  - deal.propertyChange
+
+workflows:
+  composite_score_threshold:
+    property: pp_composite_score
+    threshold: 75
+    action: enroll_sequence
+    sequence_id: ""
